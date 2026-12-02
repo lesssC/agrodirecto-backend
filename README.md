@@ -70,12 +70,36 @@ Al arrancar, Flyway crea las tablas (`db/migration`) y carga los datos de demost
 | `DB_URL` | `jdbc:mysql://localhost:3307/agrodirecto?...` |
 | `DB_USER` / `DB_PASSWORD` | `agrodirecto` / `agrodirecto` |
 | `PORT` | `8080` |
+| `ALMACEN_ARCHIVOS` | `local`; usar `cloudinary` en produccion |
+| `CLOUDINARY_CLOUD_NAME` | Nombre del entorno de Cloudinary (requerido con `cloudinary`) |
+| `CLOUDINARY_API_KEY` | API key de Cloudinary (requerida con `cloudinary`) |
+| `CLOUDINARY_API_SECRET` | API secret de Cloudinary (requerido con `cloudinary`; nunca subir a Git) |
+| `MAIL_USER` / `MAIL_PASSWORD` | Cuenta SMTP y clave de aplicacion para recuperar contrasenas |
+| `FRONTEND_URL` | `http://localhost:3000`; URL publica del frontend en produccion |
 | `SMS_WEBHOOK_SECRET` | Secreto del webhook de SMS (cambiar en producción) |
 | `JWT_SECRET` | Clave de desarrollo (cambiar en producción) |
 | `TOTP_CLAVE` | Clave que cifra los secretos del segundo factor (cambiar en producción) |
 | `ORIGENES_PERMITIDOS` | `http://localhost:3000,https://*.workers.dev` (dominios del frontend para CORS y WebSocket) |
 | `SWAGGER` | `true`: publica la documentación en `/swagger-ui.html` |
 | `DOBLE_FACTOR_DEMO` | `true`: activa el segundo factor de las cuentas demo con secretos conocidos (usar `false` en producción) |
+
+## Almacenamiento de imagenes
+
+Localmente se mantiene el comportamiento anterior: los archivos se guardan en `./uploads` y las
+respuestas contienen rutas `/archivos/productos/...` o `/archivos/evidencias/...`.
+
+Para usar Cloudinary, definir estas variables antes de iniciar la API:
+
+```text
+ALMACEN_ARCHIVOS=cloudinary
+CLOUDINARY_CLOUD_NAME=tu_cloud_name
+CLOUDINARY_API_KEY=tu_api_key
+CLOUDINARY_API_SECRET=tu_api_secret
+```
+
+No cambia ningun endpoint ni el formato de `ArchivoResponse`. Los productos devuelven una URL HTTPS
+publica de Cloudinary. Las evidencias se almacenan como recursos autenticados y devuelven una URL
+firmada. Las pruebas automatizadas siempre usan almacenamiento local y nunca consumen Cloudinary.
 
 ## Documentación de la API (Swagger)
 
