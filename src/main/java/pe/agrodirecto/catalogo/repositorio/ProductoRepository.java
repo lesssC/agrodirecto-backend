@@ -35,4 +35,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> findByProductorIdInOrderByActualizadoEnDesc(Collection<Long> productorIds);
 
     List<Producto> findByIdIn(Collection<Long> ids);
+
+    boolean existsByCategoriaId(Long categoriaId);
 }

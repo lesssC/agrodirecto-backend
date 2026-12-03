@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 public class ManejadorErrores {
@@ -38,6 +39,12 @@ public class ManejadorErrores {
     @ExceptionHandler(DemasiadosIntentosException.class)
     ResponseEntity<ErrorRespuesta> demasiadosIntentos(DemasiadosIntentosException e) {
         return responder(HttpStatus.TOO_MANY_REQUESTS, null, e.getMessage(), List.of());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ResponseEntity<ErrorRespuesta> archivoDemasiadoGrande(MaxUploadSizeExceededException e) {
+        return responder(HttpStatus.PAYLOAD_TOO_LARGE, "ARCHIVO_DEMASIADO_GRANDE",
+                "El archivo no puede superar los 5 MB.", List.of());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -63,10 +63,12 @@ La suscripción Azure for Students de la UTP solo permite `northcentralus`, `wes
 | `DB_URL` | La URL JDBC del paso 1 |
 | `DB_USER` | `agroadmin` (en el servidor flexible va sin `@servidor`) |
 | `DB_PASSWORD` | La contraseña del servidor |
-| `ORIGENES_PERMITIDOS` | `https://agrodirecto-avance-1.agrodirecto-fullstack.workers.dev` (al inicio se puede usar `https://*.workers.dev`) |
+| `ORIGENES_PERMITIDOS` | El dominio exacto del frontend, por ejemplo `https://agrodirecto-avance-1.agrodirecto-fullstack.workers.dev`. Sin comodín: en producción es obligatoria |
+| `DEMO_TOTP_ADMIN` | Secreto Base32 (32 caracteres, letras A–Z y números 2–7) para la cuenta demo `admin@agrodirecto.pe` |
+| `DEMO_TOTP_AGENTE` | Igual, para la cuenta demo `promotora@agrodirecto.pe` |
 
 `JWT_SECRET`, `TOTP_CLAVE` y `SMS_WEBHOOK_SECRET` los genera Render al azar. **No cambiar `TOTP_CLAVE` después**: cifra los secretos del segundo factor guardados en la base.
-
+El blueprint también fija `SPRING_PROFILES_ACTIVE=prod` y `SWAGGER=false`. Con el perfil `prod` la API **no arranca** si falta `JWT_SECRET`, `TOTP_CLAVE`, `SMS_WEBHOOK_SECRET` u `ORIGENES_PERMITIDOS` (JWT y TOTP deben tener al menos 32 caracteres), y el error nombra la variable faltante. `DOBLE_FACTOR_DEMO=true` activa el segundo factor de las cuentas demo y exige `DEMO_TOTP_ADMIN` y `DEMO_TOTP_AGENTE`. Si se quiere mostrar Swagger en la demo, cambiar `SWAGGER` a `true` solo ese día.
 4. La primera compilación tarda unos 3–10 minutos. En **Logs** deben aparecer `Successfully applied 8 migrations` y `Started AgrodirectoBackendApplication`; luego el estado pasa a **Live**.
 5. Comprobar:
 

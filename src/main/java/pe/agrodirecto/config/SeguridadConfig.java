@@ -57,13 +57,18 @@ public class SeguridadConfig {
                 .authorizeHttpRequests(reglas -> reglas
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login",
-                                "/api/auth/2fa/verificar").permitAll()
+                                "/api/auth/2fa/verificar", "/api/auth/olvide-contrasena",
+                                "/api/auth/restablecer").permitAll()
                         // Webhook del proveedor de SMS: se protege con un secreto compartido, no con JWT.
                         .requestMatchers(HttpMethod.POST, "/api/sms/entrante").permitAll()
                         // Catálogo y directorio de productores son públicos (cualquier visitante puede explorar).
                         .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/**",
                                 "/api/productores/**", "/api/precios-referencia/**", "/api/asociaciones/**",
                                 "/api/regiones", "/api/reputaciones").permitAll()
+
+                        // Las fotos del catalogo son publicas; las evidencias requieren una sesion.
+                        .requestMatchers(HttpMethod.GET, "/archivos/productos/**").permitAll()
+
                         .requestMatchers("/api/admin/**").hasRole("ADMINISTRADOR")
                         // El handshake de WebSocket es libre: el JWT se valida en el CONNECT de STOMP.
                         .requestMatchers("/ws", "/ws/**").permitAll()

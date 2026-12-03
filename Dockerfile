@@ -27,4 +27,9 @@ ENV TZ=America/Lima \
     JAVA_OPTS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError"
 EXPOSE 8080
 
+# Docker marca el contenedor como "healthy" cuando la API responde
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
+  CMD curl -fsS "http://localhost:${PORT:-8080}/actuator/health" || exit 1
+
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]
+

@@ -5,13 +5,15 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import pe.agrodirecto.pedidos.dominio.EstadoPedido;
 import pe.agrodirecto.pedidos.dominio.Pedido;
 
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
-
+        Page<Pedido> findByEstado(EstadoPedido estado, Pageable pageable);
     List<Pedido> findByCompradorIdOrderByCreadoEnDesc(Long compradorId);
 
     List<Pedido> findByProductorIdInOrderByCreadoEnDesc(Collection<Long> productorIds);
@@ -34,4 +36,5 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     /** Registrados que nunca se pagaron: se cancelan para liberar el stock. */
     List<Pedido> findByEstadoAndCreadoEnBefore(EstadoPedido estado, LocalDateTime limite);
+
 }

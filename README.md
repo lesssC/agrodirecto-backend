@@ -70,13 +70,24 @@ Al arrancar, Flyway crea las tablas (`db/migration`) y carga los datos de demost
 | `DB_URL` | `jdbc:mysql://localhost:3307/agrodirecto?...` |
 | `DB_USER` / `DB_PASSWORD` | `agrodirecto` / `agrodirecto` |
 | `PORT` | `8080` |
-| `SMS_WEBHOOK_SECRET` | Secreto del webhook de SMS (cambiar en producción) |
-| `JWT_SECRET` | Clave de desarrollo (cambiar en producción) |
-| `TOTP_CLAVE` | Clave que cifra los secretos del segundo factor (cambiar en producción) |
-| `ORIGENES_PERMITIDOS` | `http://localhost:3000,https://*.workers.dev` (dominios del frontend para CORS y WebSocket) |
-| `SWAGGER` | `true`: publica la documentación en `/swagger-ui.html` |
-| `DOBLE_FACTOR_DEMO` | `true`: activa el segundo factor de las cuentas demo con secretos conocidos (usar `false` en producción) |
-
+| `ALMACEN_ARCHIVOS` | `local`; usar `cloudinary` en produccion |
+| `CLOUDINARY_CLOUD_NAME` | Nombre del entorno de Cloudinary (requerido con `cloudinary`) |
+| `CLOUDINARY_API_KEY` | API key de Cloudinary (requerida con `cloudinary`) |
+| `CLOUDINARY_API_SECRET` | API secret de Cloudinary (requerido con `cloudinary`; nunca subir a Git) |
+| `MAIL_USER` / `MAIL_PASSWORD` | Cuenta SMTP y clave de aplicacion para recuperar contrasenas |
+| `FRONTEND_URL` | `http://localhost:3000`; URL publica del frontend en produccion |
+ALMACEN_ARCHIVOS=cloudinary
+CLOUDINARY_CLOUD_NAME=tu_cloud_name
+CLOUDINARY_API_KEY=tu_api_key
+CLOUDINARY_API_SECRET=tu_api_secret
+| `SMS_WEBHOOK_SECRET` | Secreto del webhook de SMS (obligatorio en producción) |
+| `JWT_SECRET` | Clave de desarrollo (obligatoria en producción, mínimo 32 caracteres) |
+| `TOTP_CLAVE` | Clave que cifra los secretos del segundo factor (obligatoria en producción, mínimo 32 caracteres) |
+| `ORIGENES_PERMITIDOS` | `http://localhost:3000,https://*.workers.dev` en local (dominios del frontend para CORS y WebSocket). En producción es obligatoria, sin comodín |
+| `SWAGGER` | `true` en local; en producción va en `false` (render.yaml) |
+| `DOBLE_FACTOR_DEMO` | `true` en local (cuentas demo con 2FA). En producción (`prod`) es `false` por defecto |
+| `DEMO_TOTP_ADMIN` / `DEMO_TOTP_AGENTE` | Secretos Base32 de las cuentas demo. En local tienen valor por defecto; en producción son obligatorios si `DOBLE_FACTOR_DEMO=true` |
+| `SPRING_PROFILES_ACTIVE` | `prod` en producción: exige `JWT_SECRET`, `TOTP_CLAVE`, `SMS_WEBHOOK_SECRET` y `ORIGENES_PERMITIDOS`, sin valores por defecto |
 ## Documentación de la API (Swagger)
 
 Con la API levantada, abrir **http://localhost:8080/swagger-ui.html**. Lista todas las rutas con sus datos de entrada y salida, y permite probarlas:
@@ -262,7 +273,7 @@ Además:
 Para probar la respuesta por SMS sin un proveedor:
 
 ```bash
-curl -X POST localhost:8080/api/sms/entrante -H 'X-Webhook-Secreto: cambiar-en-produccion' \
+curl -X POST localhost:8080/api/sms/entrante -H "X-Webhook-Secreto: $SMS_WEBHOOK_SECRET" \
   -H 'Content-Type: application/json' -d '{"telefono":"900000011","mensaje":"1"}'
 ```
 
