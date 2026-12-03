@@ -2,7 +2,11 @@ package pe.agrodirecto.config;
 
 import java.math.BigDecimal;
 import java.util.List;
+import org.springframework.validation.annotation.Validated;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
