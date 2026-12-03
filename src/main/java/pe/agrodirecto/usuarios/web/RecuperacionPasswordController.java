@@ -24,7 +24,7 @@ public class RecuperacionPasswordController {
 
     @PostMapping("/restablecer")
     public MensajeResponse restablecer(@Valid @RequestBody RestablecerPasswordRequest solicitud) {
-        servicio.restablecer(solicitud.token(), solicitud.nuevaPassword());
+        servicio.restablecer(solicitud.token(), solicitud.nuevaContrasena());
         return new MensajeResponse("La contrasena fue actualizada correctamente.");
     }
 }

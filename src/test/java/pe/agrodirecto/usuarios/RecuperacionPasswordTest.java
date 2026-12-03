@@ -1,5 +1,6 @@
 package pe.agrodirecto.usuarios;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -27,16 +28,18 @@ class RecuperacionPasswordTest extends PruebaIntegracion {
         postCon(null, "/api/auth/olvide-contrasena", "{\"email\":\"donlucho@correo.pe\"}")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mensaje").exists());
-        String tokenRecuperacion = UriComponentsBuilder.fromUri(URI.create(correo.enlace))
+        // El enlace usa rutas con hash del frontend: <url>/#restablecer?token=...
+        assertThat(correo.enlace).contains("/#restablecer?token=");
+        String tokenRecuperacion = UriComponentsBuilder.fromUri(URI.create(correo.enlace.replace("/#restablecer", "/restablecer")))
                 .build().getQueryParams().getFirst("token");
         postCon(null, "/api/auth/restablecer",
-                "{\"token\":\"" + tokenRecuperacion + "\",\"nuevaPassword\":\"nuevaSegura123\"}")
+                "{\"token\":\"" + tokenRecuperacion + "\",\"nuevaContrasena\":\"nuevaSegura123\"}")
                 .andExpect(status().isOk());
         postCon(null, "/api/auth/login",
                 "{\"email\":\"donlucho@correo.pe\",\"password\":\"nuevaSegura123\"}")
                 .andExpect(status().isOk());
         postCon(null, "/api/auth/restablecer",
-                "{\"token\":\"" + tokenRecuperacion + "\",\"nuevaPassword\":\"otraSegura123\"}")
+                "{\"token\":\"" + tokenRecuperacion + "\",\"nuevaContrasena\":\"otraSegura123\"}")
                 .andExpect(status().isUnprocessableContent());
     }
 
