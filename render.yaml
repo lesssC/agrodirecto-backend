@@ -8,6 +8,8 @@ services:
     region: oregon
     healthCheckPath: /actuator/health
     envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
       - key: DB_URL
         sync: false
       - key: DB_USER
@@ -22,7 +24,13 @@ services:
         generateValue: true
       - key: SMS_WEBHOOK_SECRET
         generateValue: true
+      - key: SWAGGER
+        value: "false"
       - key: DOBLE_FACTOR_DEMO
         value: "true"
+      - key: DEMO_TOTP_ADMIN
+        sync: false
+      - key: DEMO_TOTP_AGENTE
+        sync: false
       - key: JAVA_OPTS
         value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k -XX:+ExitOnOutOfMemoryError"

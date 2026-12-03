@@ -1,9 +1,8 @@
 package pe.agrodirecto;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,17 +12,17 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Instant;
-import java.util.HashMap;
-import java.util.Map;
 
 import com.jayway.jsonpath.JsonPath;
 
 import jakarta.persistence.EntityManager;
 import pe.agrodirecto.usuarios.seguridad.Totp;
-import pe.agrodirecto.usuarios.servicio.DobleFactorDemo;
+
 
 /**
  * Base de las pruebas de la API: levanta la aplicación con H2 y los datos demo.
@@ -52,7 +51,7 @@ public abstract class PruebaIntegracion {
     protected EntityManager entityManager;
 
     /** Secretos TOTP conocidos en esta prueba: los de las cuentas demo y los que la prueba active. */
-    protected final Map<String, String> secretosTotp = new HashMap<>(DobleFactorDemo.SECRETOS);
+protected final Map<String, String> secretosTotp = new HashMap<>(SecretosDemoPrueba.SECRETOS);
 
     /**
      * Un código TOTP solo vale una vez, así que cada cuenta inicia sesión una sola vez por prueba
