@@ -6,8 +6,8 @@ Errores: formato `ApiError` existente (`estado`, `mensaje`, `regla`, `detalles`)
 `POST /api/archivos` · `multipart/form-data` · autenticado
 - Campos: `archivo` (file), `proposito` ∈ `PRODUCTO | DISPUTA | DESCARGO`.
 - Límite 5 MB; tipos `image/jpeg`, `image/png`, `image/webp` (validar contenido real).
-- `201 {"url": "https://…", "tipo": "image/webp", "tamanoBytes": 123456}`
-- Errores: 400 `ARCHIVO_TIPO_INVALIDO`, 413 `ARCHIVO_DEMASIADO_GRANDE`, 401 sin sesión.
+- `200 {"url": "https://…", "tipo": "image/webp", "tamanoBytes": 123456}`
+- Errores: 422 `ARCHIVO_TIPO_INVALIDO`, 413 `ARCHIVO_DEMASIADO_GRANDE`, 401 sin sesión, 403 si el rol no puede subir ese propósito (PRODUCTO: productor, agente o admin).
 
 ## Pago (P1-03)
 `POST /api/pedidos/{id}/pago` (comprador del pedido). Body actual (`metodo`, `numeroOperacion?`) sin cambios.

@@ -16,6 +16,20 @@ services:
         sync: false
       - key: DB_PASSWORD
         sync: false
+      - key: ALMACEN_ARCHIVOS
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MAIL_USER
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
       - key: ORIGENES_PERMITIDOS
         sync: false
       - key: JWT_SECRET

@@ -70,6 +70,16 @@ Al arrancar, Flyway crea las tablas (`db/migration`) y carga los datos de demost
 | `DB_URL` | `jdbc:mysql://localhost:3307/agrodirecto?...` |
 | `DB_USER` / `DB_PASSWORD` | `agrodirecto` / `agrodirecto` |
 | `PORT` | `8080` |
+| `ALMACEN_ARCHIVOS` | `local`; usar `cloudinary` en produccion |
+| `CLOUDINARY_CLOUD_NAME` | Nombre del entorno de Cloudinary (requerido con `cloudinary`) |
+| `CLOUDINARY_API_KEY` | API key de Cloudinary (requerida con `cloudinary`) |
+| `CLOUDINARY_API_SECRET` | API secret de Cloudinary (requerido con `cloudinary`; nunca subir a Git) |
+| `MAIL_USER` / `MAIL_PASSWORD` | Cuenta SMTP y clave de aplicacion para recuperar contrasenas |
+| `FRONTEND_URL` | `http://localhost:3000`; URL publica del frontend en produccion |
+ALMACEN_ARCHIVOS=cloudinary
+CLOUDINARY_CLOUD_NAME=tu_cloud_name
+CLOUDINARY_API_KEY=tu_api_key
+CLOUDINARY_API_SECRET=tu_api_secret
 | `SMS_WEBHOOK_SECRET` | Secreto del webhook de SMS (obligatorio en producción) |
 | `JWT_SECRET` | Clave de desarrollo (obligatoria en producción, mínimo 32 caracteres) |
 | `TOTP_CLAVE` | Clave que cifra los secretos del segundo factor (obligatoria en producción, mínimo 32 caracteres) |
