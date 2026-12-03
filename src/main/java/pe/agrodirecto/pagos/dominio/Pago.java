@@ -76,6 +76,9 @@ public class Pago {
     @Column(name = "devuelto_en")
     private LocalDateTime devueltoEn;
 
+        @Column(name = "transferido_en")
+    private LocalDateTime transferidoEn;
+
     public void retener(MetodoPago metodoPago, String referenciaOperacion, LocalDateTime ahora) {
         exigir(EstadoPago.PENDIENTE, "Este pedido ya fue pagado.");
         estado = EstadoPago.RETENIDO;
